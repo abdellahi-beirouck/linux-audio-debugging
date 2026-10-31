@@ -6,7 +6,7 @@ A collection of notes, diagnostics, and workarounds for audio issues on Linux.
 
 ## Issue 1: ES8336 Codec Power-State Deadlock
 
-**Status:** Resolved via userspace workaround.
+**Status:** Resolved via userspace workaround. Filed as a bug report on Launchpad: [Bug 2172674](https://bugs.launchpad.net/ubuntu/+source/linux/+bug/2172674)
 **Hardware:** Intel N95 Laptop (Dixmau), ESSX8336 Codec.
 **OS:** Xubuntu 26.04.1 LTS (Kernel 7.0.0).
 
