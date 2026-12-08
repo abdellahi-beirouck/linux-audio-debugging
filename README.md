@@ -17,7 +17,7 @@ Audio would play on the first video or song after a reboot, but any subsequent a
 1. **Ruled out buffer issues:** I tried increasing the audio buffer sizes (PipeWire quantum and ALSA headroom). No effect.
 2. **Ruled out routing issues:** The system labeled the output as "Headphones" while "Speakers" were unavailable. I attempted a kernel "quirk" (a software patch for specific hardware bugs), but it broke the sound card entirely, proving the label was a red herring.
 3. **Ruled out the audio server (PipeWire):** I bypassed the audio server and sent a test sound directly to the hardware using raw ALSA. When I ran this test after the second stream failed, it produced complete silence, even though the terminal showed the system was actively processing and playing the sound.
-4. **The Root Cause:** The audio hardware (the ES8336 codec) enters a low-power sleep state after the first stream and fails to wake up. This is known as a DAPM (Dynamic Audio Power Management) deadlock. 
+4. **Likely Root Cause:** The audio hardware (the ES8336 codec) enters a low-power sleep state after the first stream and fails to wake up. This is known as a DAPM (Dynamic Audio Power Management) deadlock. 
 
 Later testing revealed a follow-up issue: if the whole laptop goes to sleep (system suspend), it cuts power to the hardware and completely breaks the `pacat` workaround. When the laptop wakes up, the audio hardware fails to wake up with it (`dmesg` shows `PM: suspend exit` right before the failure).
 
