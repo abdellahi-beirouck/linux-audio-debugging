@@ -29,6 +29,16 @@ Run this silent stream in the background to stop the audio from ever going idle:
     
     pacat --playback --device=alsa_output.pci-0000_00_1f.3-platform-sof-essx8336.stereo-fallback /dev/zero
 
+**Make the silent stream start automatically:** The `pacat` command above only lasts for the current session. To make the workaround survive reboots, add it to Xubuntu’s autostart so the silent stream launches after each login.
+
+1. Open **Settings → Sessions and Startup → Application Autostart**.
+2. Click **Add**.
+3. Set **Name** to `Keep ES8336 awake` or any other indication.
+4. Set **Command** to the same `pacat` command used above:
+
+```bash
+    pacat --playback --device=alsa_output.pci-0000_00_1f.3-platform-sof-essx8336.stereo-fallback /dev/zero
+
 **Stop the laptop from sleeping:**
 If the whole laptop suspends, it cuts power to the hardware and breaks the `pacat` fix. In Xubuntu, go to **Settings -> Power Manager**. On both the AC and Battery tabs:
 *   Set **"When inactive for"** to **Never**.
@@ -43,6 +53,6 @@ If the whole laptop suspends, it cuts power to the hardware and breaks the `paca
 ---
 
 **Transparency & Methodology Note:**
-I used an AI assistant to diagnose the underlying hardware issue based on my terminal outputs, and to draft the structure of this README.
+I used an AI assistant to help isolate the underlying hardware issue based on my terminal outputs, and to draft the structure of this README.
 
 I executed all commands, read the live terminal logs, performed the physical hardware testing (reboots, audio playback, and state changes), and verified the final workaround. The AI provided the diagnostic direction; I provided the execution and physical verification.
