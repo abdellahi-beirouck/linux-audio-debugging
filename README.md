@@ -34,10 +34,7 @@ Run this silent stream in the background to stop the audio from ever going idle:
 1. Open **Settings → Sessions and Startup → Application Autostart**.
 2. Click **Add**.
 3. Set **Name** to `Keep ES8336 awake` or any other indication.
-4. Set **Command** to the same `pacat` command used above:
-
-```bash
-    pacat --playback --device=alsa_output.pci-0000_00_1f.3-platform-sof-essx8336.stereo-fallback /dev/zero
+4. Set **Command** to the same `pacat` command used above.
 
 **Stop the laptop from sleeping:**
 If the whole laptop suspends, it cuts power to the hardware and breaks the `pacat` fix. In Xubuntu, go to **Settings -> Power Manager**. On both the AC and Battery tabs:
