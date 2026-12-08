@@ -46,6 +46,5 @@ If the whole laptop suspends, it cuts power to the hardware and breaks the `paca
 ---
 
 **Transparency & Methodology Note:**
-I used an AI assistant to help isolate the underlying hardware issue based on my terminal outputs, and to draft the structure of this README.
-
-I executed all commands, read the live terminal logs, performed the physical hardware testing (reboots, audio playback, and state changes), and verified the final workaround. The AI provided the diagnostic direction; I provided the execution and physical verification.
+I used an AI assistant to debate the possible diagnosis and help isolate the underlying hardware issue, also to draft the structure of this README.
+I executed all commands, read the live terminal logs, performed the physical hardware testing (reboots, audio playback, and state changes), and verified the final workaround.
